@@ -1,0 +1,21 @@
+/* style.css */
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", sans-serif; background: linear-gradient(135deg,#eef3ff,#f7faff); height:100vh; }
+.sidebar { position:fixed; width:260px; top:0; left:0; bottom:0; padding:30px; background:rgba(255,255,255,0.6); backdrop-filter:blur(12px); border-right:1px solid rgba(0,0,0,0.03); }
+.logo { font-size:30px; font-weight:700; margin-bottom:20px; }
+.menu-btn { display:block; width:100%; margin-bottom:12px; padding:12px 18px; border-radius:12px; border:none; background:rgba(255,255,255,0.7); cursor:pointer; text-align:left; }
+.menu-btn:hover{ transform:translateX(5px); }
+.menu-btn.active { background:#4e8cff; color:white; }
+.main { margin-left:260px; padding:30px; height:100vh; overflow:auto; }
+.page { display:none; }
+.page.active { display:block; }
+.card { background:rgba(255,255,255,0.7); padding:18px; border-radius:14px; margin-bottom:18px; backdrop-filter:blur(8px); box-shadow:0 6px 20px rgba(0,0,0,0.05); }
+.chat-window { height:60vh; overflow:auto; padding:12px; }
+.bar { display:flex; gap:10px; }
+.bar input { flex:1; padding:12px; border-radius:10px; border:1px solid #ccc; }
+.bar button { padding:12px 18px; border-radius:10px; background:#4e8cff; color:white; border:none; cursor:pointer; }
+.msg-user { background:#dbe9ff; padding:10px 14px; border-radius:12px; margin-bottom:8px; max-width:80%; }
+.msg-bot { background:#f2f2f2; padding:10px 14px; border-radius:12px; margin-bottom:8px; max-width:80%; }
+.todo-item { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid rgba(0,0,0,0.03); }
+.todo-item .text.done { text-decoration: line-through; color:#888; }
+button.small { padding:6px 8px; border-radius:6px; border:none; background:#eee; cursor:pointer; }

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1765021548265,
+    "name": "sleep",
+    "streak": 4,
+    "done_today": false
+  },
+  {
+    "id": 1765021565148,
+    "name": "dance",
+    "streak": 5,
+    "done_today": false
+  },
+  {
+    "id": 1765293687596,
+    "name": "singing",
+    "streak": 0,
+    "done_today": false
+  }
+]

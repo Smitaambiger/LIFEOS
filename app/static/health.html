@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LifeOS — Health Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select {
+      padding: 8px;
+      width: 200px;
+      margin: 5px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>LifeOS — Health Dashboard</h1>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Add Today’s Health Data</h2>
+
+    <label>Steps:</label><br>
+    <input id="steps" type="number" /><br>
+
+    <label>Water (liters):</label><br>
+    <input id="water" type="number" step="0.1" /><br>
+
+    <label>Sleep (hours):</label><br>
+    <input id="sleep" type="number" /><br>
+
+    <label>Mood:</label><br>
+    <select id="mood">
+      <option value="😊">😊 Happy</option>
+      <option value="😐">😐 Neutral</option>
+      <option value="😢">😢 Sad</option>
+      <option value="😡">😡 Angry</option>
+    </select><br><br>
+
+    <button onclick="saveHealth()">Save</button>
+  </div>
+
+  <div class="card">
+    <h2>Steps Chart</h2>
+    <canvas id="stepsChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Water Intake Chart</h2>
+    <canvas id="waterChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Sleep Chart</h2>
+    <canvas id="sleepChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Mood History</h2>
+    <canvas id="moodChart"></canvas>
+  </div>
+
+</div>
+
+<script>
+async function loadData() {
+  const res = await fetch("/health/data");
+  return await res.json();
+}
+
+async function saveHealth() {
+  const entry = {
+    steps: Number(document.getElementById("steps").value),
+    water: Number(document.getElementById("water").value),
+    sleep: Number(document.getElementById("sleep").value),
+    mood: document.getElementById("mood").value
+  };
+
+  await fetch("/health/add", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(entry)
+  });
+
+  alert("Saved!");
+  drawCharts();
+}
+
+async function drawCharts() {
+  const data = await loadData();
+
+  new Chart(document.getElementById("stepsChart"), {
+    type: "line",
+    data: {
+      labels: data.steps.map((_, i) => i + 1),
+      datasets: [{
+        label: "Steps",
+        data: data.steps,
+        borderColor: "blue"
+      }]
+    }
+  });
+
+  new Chart(document.getElementById("waterChart"), {
+    type: "bar",
+    data: {
+      labels: data.water.map((_, i) => i + 1),
+      datasets: [{
+        label: "Water (L)",
+        data: data.water,
+        backgroundColor: "cyan"
+      }]
+    }
+  });
+
+  new Chart(document.getElementById("sleepChart"), {
+    type: "line",
+    data: {
+      labels: data.sleep.map((_, i) => i + 1),
+      datasets: [{
+        label: "Sleep Hours",
+        data: data.sleep,
+        borderColor: "green"
+      }]
+    }
+  });
+
+  new Chart(document.getElementById("moodChart"), {
+    type: "line",
+    data: {
+      labels: data.mood.map((_, i) => i + 1),
+      datasets: [{
+        label: "Mood",
+        data: data.mood.map(m => m.codePointAt(0)),
+        borderColor: "purple"
+      }]
+    }
+  });
+}
+
+drawCharts();
+</script>
+
+</body>
+</html>

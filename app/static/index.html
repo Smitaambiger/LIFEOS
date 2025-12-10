@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LifeOS — Personal OS</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">LifeOS</div>
+    <button class="menu-btn active" onclick="go('chat')">💬 Chat</button>
+    <button class="menu-btn" onclick="go('health')">❤️ Health</button>
+    <button class="menu-btn" onclick="go('todo')">📝 To-Do</button>
+    <button class="menu-btn" onclick="go('notes')">🗒 Notes</button>
+    <button class="menu-btn" onclick="go('habits')">🔥 Habits</button>
+    <button class="menu-btn" onclick="go('settings')">⚙ Settings</button>
+  </div>
+
+  <div class="main">
+    <!-- Chat -->
+    <div id="page-chat" class="page active">
+      <h1>LifeOS Assistant</h1>
+      <div id="chatWindow" class="card chat-window"></div>
+      <div class="bar">
+        <input id="chatInput" placeholder="Type something..." />
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </div>
+
+    <!-- Health -->
+    <div id="page-health" class="page">
+      <h1>Health Dashboard</h1>
+      <div class="card">
+        <h3>Add Today's Health Data</h3>
+        Steps: <input id="steps" type="number" /><br/>
+        Water (L): <input id="water" type="number" step="0.1" /><br/>
+        Sleep (hrs): <input id="sleep" type="number" step="0.1" /><br/>
+        Mood: <select id="mood">
+          <option>Happy</option><option>Neutral</option><option>Sad</option>
+        </select>
+        <button onclick="saveHealth()">Save</button>
+      </div>
+      <div class="card"><pre id="healthData">{}</pre></div>
+    </div>
+
+    <!-- To-Do -->
+    <div id="page-todo" class="page">
+      <h1>To-Do List</h1>
+      <div class="card">
+        <input id="todoText" placeholder="New task..." />
+        <button onclick="addTodo()">Add</button>
+      </div>
+      <div class="card" id="todoList"></div>
+    </div>
+
+    <!-- Notes -->
+    <div id="page-notes" class="page">
+      <h1>Notes</h1>
+      <div class="card">
+        Title: <input id="noteTitle" />
+        <button onclick="addNote()">Add Note</button>
+        <br/><br/>
+        <textarea id="noteBody" rows="4" style="width:100%"></textarea>
+      </div>
+      <div class="card" id="notesList"></div>
+    </div>
+
+    <!-- Habits -->
+    <div id="page-habits" class="page">
+      <h1>Habits</h1>
+      <div class="card">
+        Name: <input id="habitName" />
+        <button onclick="addHabit()">Add Habit</button>
+      </div>
+      <div class="card" id="habitsList"></div>
+    </div>
+
+    <!-- Settings -->
+    <div id="page-settings" class="page">
+      <h1>Settings</h1>
+      <div class="card">No settings yet. More features coming.</div>
+    </div>
+  </div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
